@@ -45,6 +45,8 @@ docker compose -f 5.2.Agent/docker-compose.yml up -d
 cd 5.2.Agent/web && npm install && cd ../..
 ```
 
+`npm install` reports 4 high severity vulnerabilities. They are one known issue in `zod`, a library the A2UI packages use, and there is no fix yet. It does not matter for an app running on your own computer. Do not run `npm audit fix --force`: it replaces `@a2ui/react` with an old version that this app cannot use.
+
 The first run downloads the small BM25 model for sparse search (needs internet once). The agent reads `OPENAI_API_KEY` from the `.env` file in the repository root. It uses `gpt-5.4`: smaller models often write invalid A2UI. Each answer sends A2UI's component descriptions (about 4,000 tokens) to the model.
 
 ## Run
