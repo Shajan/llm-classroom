@@ -6,7 +6,7 @@ After every step (a model call or a tool run) the agent's state is saved to
 checkpoints.db. If the run is stopped (Ctrl+C, crash, closed laptop), running
 the script again continues from the last saved step instead of starting over.
 
-Usage: python 5.Agent/research_agent.py [TICKER]
+Usage: python 5.1.Agent/research_agent.py [TICKER]
 Educational only; not investment advice.
 """
 import os

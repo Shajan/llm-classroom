@@ -8,9 +8,12 @@ __pycache__
 # 4.2.RAG.VectorDB database
 chroma_db/
 
-# 5.Agent saved runs
+# 5.1.Agent saved runs
 checkpoints.db
 
 # Editor and OS files
 .DS_Store
 .vscode/
+
+# 5.2.Agent web app
+node_modules/

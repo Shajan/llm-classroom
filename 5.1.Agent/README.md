@@ -21,7 +21,7 @@ Real agents can run for minutes or hours and make many paid model calls, so they
 From the repository root:
 
 ```bash
-pip install -r 5.Agent/requirements.txt
+pip install -r 5.1.Agent/requirements.txt
 ```
 
 The script reads `OPENAI_API_KEY` from the `.env` file in the repository root.
@@ -29,7 +29,7 @@ The script reads `OPENAI_API_KEY` from the `.env` file in the repository root.
 ## Run
 
 ```bash
-python 5.Agent/research_agent.py NVDA
+python 5.1.Agent/research_agent.py NVDA
 ```
 
 To see the resume, press Ctrl+C after the first `Tool:` line, then run the same command again:
@@ -40,7 +40,7 @@ Tool: get_financials(NVDA)
 ^C
 Stopped. Run the same command again to resume.
 
-$ python 5.Agent/research_agent.py NVDA
+$ python 5.1.Agent/research_agent.py NVDA
 Resuming the stopped run for NVDA
 ...
 Answer: ...

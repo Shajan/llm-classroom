@@ -12,7 +12,8 @@ This repository contains multiple projects, each in its own numbered folder:
 - `/3.MCP` - Model Context Protocol (MCP): tools served from separate processes
 - `/4.1.RAG` - RAG (Retrieval-Augmented Generation): answer from your own documents
 - `/4.2.RAG.VectorDB` - The same RAG, with a vector database (Chroma)
-- `/5.Agent` - Long-running agent that resumes after it is stopped
+- `/5.1.Agent` - Long-running agent that resumes after it is stopped
+- `/5.2.Agent` - General-purpose chat agent (search, browser, memory, retrieval) with an A2UI React interface
 
 Each folder contains its own `requirements.txt` file with the specific dependencies needed for that project.
 
@@ -212,14 +213,28 @@ It returns the same chunks with the same scores as 4.1.
    python 4.2.RAG.VectorDB/rag_chat.py
    ```
 
-### 5. Agent: Long-Running and Resumable (Folder: `/5.Agent`)
+### 5.1. Agent: Long-Running and Resumable (Folder: `/5.1.Agent`)
 
 The 2.2 agent researches a stock (SEC filings and Yahoo Finance tools) and estimates a fair value. The new idea is a **checkpointer**: the agent's state is saved after every step, so a run that is stopped part way resumes from the last saved step.
 
 **Run (from root folder):**
    ```bash
-   pip install -r 5.Agent/requirements.txt
-   python 5.Agent/research_agent.py NVDA
+   pip install -r 5.1.Agent/requirements.txt
+   python 5.1.Agent/research_agent.py NVDA
    ```
 
 Press Ctrl+C after the first `Tool:` line, then run the same command again. It prints `Resuming the stopped run for NVDA` and finishes. Educational only; not investment advice.
+
+### 5.2. Agent: General-Purpose, with an A2UI Interface (Folder: `/5.2.Agent`)
+
+A small ChatGPT. `agent.py` is the 2.2 agent with five tools: web search, a browser, memory (MySQL), and a knowledge base it controls (Qdrant, with dense, sparse and hybrid search). It answers in a React chat app and can show tables, cards and buttons using A2UI, Google's open standard for agents that send UI.
+
+**Run (from root folder):** needs Docker and Node.js
+   ```bash
+   pip install -r 5.2.Agent/requirements.txt
+   python -m playwright install chromium
+   docker compose -f 5.2.Agent/docker-compose.yml up -d
+   cd 5.2.Agent/web && npm install && cd ../..
+   uvicorn server:app --app-dir 5.2.Agent --port 8000
+   ```
+   In a second terminal: `cd 5.2.Agent/web && npm run dev`, then open http://localhost:5173. See `5.2.Agent/README.md` for things to try.

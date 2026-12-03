@@ -1,0 +1,16 @@
+python-dotenv
+langchain>=1.0
+langchain-openai>=1.0
+# A2UI: the model answers with UI (ui.py)
+a2ui-agent-sdk>=0.13,<0.14
+# tools.py: web search and browser
+ddgs
+playwright
+# memory.py: MySQL
+pymysql
+cryptography  # needed to log in to MySQL 8
+# retrieval.py: Qdrant, with fastembed for the BM25 sparse vectors
+qdrant-client[fastembed]
+# server.py
+fastapi
+uvicorn
