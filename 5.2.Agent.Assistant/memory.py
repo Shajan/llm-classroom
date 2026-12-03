@@ -5,7 +5,7 @@ Memory: two MySQL tables.
   facts    - things the agent chose to remember about the user (any chat)
 
 Plain SQL, so students can see exactly what is stored:
-  docker compose -f 5.2.Agent/docker-compose.yml exec mysql mysql -uagent -pagent agent
+  docker compose -f 5.2.Agent.Assistant/docker-compose.yml exec mysql mysql -uagent -pagent agent
 """
 import pymysql
 
