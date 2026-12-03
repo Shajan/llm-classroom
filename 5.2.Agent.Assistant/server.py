@@ -4,7 +4,7 @@ A small web server between the React app (web/) and the agent.
   POST /api/chat             {chat_id, text} -> the answer, as text and UI parts
   GET  /api/chat/{chat_id}   the conversation so far (to show it after a reload)
 
-Run: uvicorn server:app --app-dir 5.2.Agent --port 8000
+Run: uvicorn server:app --app-dir 5.2.Agent.Assistant --port 8000
 """
 from fastapi import FastAPI
 from pydantic import BaseModel

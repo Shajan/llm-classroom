@@ -11,7 +11,7 @@ and it can answer with UI (tables, cards) as well as text (ui.py, A2UI).
 Each helper file is plain Python. This file only wraps it as a tool: the
 docstring and type hints are what the model sees.
 
-Chat in the terminal: python 5.2.Agent/agent.py
+Chat in the terminal: python 5.2.Agent.Assistant/agent.py
 Chat in the browser:  see README.md (server.py + the React app in web/)
 """
 import os

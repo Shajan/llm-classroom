@@ -1,5 +1,5 @@
 # The two databases the agent uses. Start them with:
-#   docker compose -f 5.2.Agent/docker-compose.yml up -d
+#   docker compose -f 5.2.Agent.Assistant/docker-compose.yml up -d
 # Data is kept in Docker volumes, so it survives restarts.
 name: llm-classroom-agent
 services:

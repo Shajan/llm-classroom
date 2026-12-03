@@ -1,4 +1,4 @@
-# General-Purpose Agent with an A2UI Interface
+# Assistant: a General-Purpose Agent with an A2UI Interface
 
 A small ChatGPT: it searches the web, reads pages, remembers you, keeps its own knowledge base, and can answer with real UI (tables, cards, buttons) as well as text.
 
@@ -39,10 +39,10 @@ React app (web/)  --POST /api/chat-->  server.py  -->  agent.chat()
 You need [Docker](https://www.docker.com/products/docker-desktop/) (for MySQL and Qdrant) and [Node.js](https://nodejs.org) (for the React app). From the repository root:
 
 ```bash
-pip install -r 5.2.Agent/requirements.txt
+pip install -r 5.2.Agent.Assistant/requirements.txt
 python -m playwright install chromium
-docker compose -f 5.2.Agent/docker-compose.yml up -d
-cd 5.2.Agent/web && npm install && cd ../..
+docker compose -f 5.2.Agent.Assistant/docker-compose.yml up -d
+cd 5.2.Agent.Assistant/web && npm install && cd ../..
 ```
 
 `npm install` reports 4 high severity vulnerabilities. They are one known issue in `zod`, a library the A2UI packages use, and there is no fix yet. It does not matter for an app running on your own computer. Do not run `npm audit fix --force`: it replaces `@a2ui/react` with an old version that this app cannot use.
@@ -54,13 +54,13 @@ The first run downloads the small BM25 model for sparse search (needs internet o
 In one terminal, start the server:
 
 ```bash
-uvicorn server:app --app-dir 5.2.Agent --port 8000
+uvicorn server:app --app-dir 5.2.Agent.Assistant --port 8000
 ```
 
 In another, start the React app and open http://localhost:5173:
 
 ```bash
-cd 5.2.Agent/web && npm run dev
+cd 5.2.Agent.Assistant/web && npm run dev
 ```
 
 Try:
@@ -77,21 +77,21 @@ Then click **New chat** and ask `What do you know about me? What is FAL-7781?`. 
 
 The server prints each tool call (`Tool: web_search({...})`), so you can follow what the agent does.
 
-**Without the browser:** `python 5.2.Agent/agent.py` chats in the terminal. The UI blocks are printed as A2UI notation.
+**Without the browser:** `python 5.2.Agent.Assistant/agent.py` chats in the terminal. The UI blocks are printed as A2UI notation.
 
 ## Look Inside
 
 Compare the three kinds of search on the 4.1 handbook. "Ledgerly" is a made-up app name, so its embedding means little: dense search puts an unrelated paragraph (Equipment) first. Sparse search matches the exact word and returns only the Expenses paragraph. Hybrid puts Expenses first.
 
 ```bash
-python 5.2.Agent/retrieval.py add 4.1.RAG/docs/handbook.txt
-python 5.2.Agent/retrieval.py search "Ledgerly"
+python 5.2.Agent.Assistant/retrieval.py add 4.1.RAG/docs/handbook.txt
+python 5.2.Agent.Assistant/retrieval.py search "Ledgerly"
 ```
 
 See what is in memory:
 
 ```bash
-docker compose -f 5.2.Agent/docker-compose.yml exec mysql mysql -uagent -pagent agent -e "SELECT * FROM facts"
+docker compose -f 5.2.Agent.Assistant/docker-compose.yml exec mysql mysql -uagent -pagent agent -e "SELECT * FROM facts"
 ```
 
 Qdrant has a web dashboard at http://localhost:6333/dashboard.
@@ -101,4 +101,4 @@ Qdrant has a web dashboard at http://localhost:6333/dashboard.
 - **One user.** The facts table is shared by all chats, so it suits one person on their own computer.
 - **History keeps only text.** The saved history holds questions and answers, not tool results, so in the next turn the agent remembers what it said, not the full pages it read.
 - **Search** uses free search engines through the `ddgs` package. They sometimes refuse requests; `web_search` tries 3 times. For a reliable search, use a search API such as Tavily (free key) in `tools.web_search`.
-- **Start fresh:** `docker compose -f 5.2.Agent/docker-compose.yml down -v` deletes the MySQL and Qdrant data.
+- **Start fresh:** `docker compose -f 5.2.Agent.Assistant/docker-compose.yml down -v` deletes the MySQL and Qdrant data.

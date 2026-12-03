@@ -10,8 +10,8 @@ Each chunk of text is indexed twice:
            ranked high in either list ends up near the top).
 
 Try the three side by side:
-  python 5.2.Agent/retrieval.py add 4.1.RAG/docs/handbook.txt
-  python 5.2.Agent/retrieval.py search "Ledgerly"
+  python 5.2.Agent.Assistant/retrieval.py add 4.1.RAG/docs/handbook.txt
+  python 5.2.Agent.Assistant/retrieval.py search "Ledgerly"
 """
 import os
 import sys
